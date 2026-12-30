@@ -1,0 +1,17 @@
+{
+  "name": "Snapfold — Smart Screenshot Organizer",
+  "short_name": "Snapfold",
+  "description": "One-tap floating screenshot capture with smart local folders, bookmarks, and PDF/ZIP export for Android.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F9F8F5",
+  "theme_color": "#0D4732",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
