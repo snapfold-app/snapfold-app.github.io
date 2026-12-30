@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapfold - Screenshot Manager | Smart Folders for Android</title>
+  <meta name="description" content="Snapfold - Screenshot Manager lets you capture screenshots with a lightweight floating button and automatically organize them into smart local folders. Export to PDF or ZIP in one tap." />
+  <meta name="keywords" content="Snapfold, Snapfold - Screenshot Manager, Android screenshot organizer, floating screenshot button, study screenshots, PDF export, ZIP export" />
+  <meta name="theme-color" content="#0D4732" />
+  <link rel="canonical" href="https://snapfold-app.github.io/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://snapfold-app.github.io/" />
+  <meta property="og:title" content="Snapfold - Screenshot Manager" />
+  <meta property="og:description" content="One-tap floating capture, smart local folders, bookmarks, fast grid & zoom viewer, and PDF/ZIP export." />
+  <meta property="og:image" content="https://snapfold-app.github.io/assets/logo.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Snapfold - Screenshot Manager" />
+  <meta name="twitter:description" content="Capture screenshots straight into smart local folders and export PDF or ZIP in one tap." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Snapfold - Screenshot Manager",
+    "operatingSystem": "Android 11+",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.0.10",
+    "url": "https://snapfold-app.github.io/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.pravinjjn.snapfold",
+    "description": "Capture screenshots with a floating shutter and organize them straight into local folders with bookmarks and streaming PDF/ZIP export.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Snapfold home">
+        <img src="assets/logo.svg" alt="" class="brand-logo" width="38" height="38" />
+        <span class="brand-name">Snapfold</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#compare" data-i18n="nav_compare">Compare</a>
+        <a href="#how-it-works" data-i18n="nav_how">How it works</a>
+        <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language" title="Switch English / Hinglish">
+          EN / हि
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#download" class="btn btn-primary btn-sm" data-i18n="nav_get">Get App</a>
+        <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu" hidden>
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#compare" data-i18n="nav_compare">Compare</a>
+      <a href="#how-it-works" data-i18n="nav_how">How it works</a>
+      <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#download" class="btn btn-primary" data-i18n="nav_get_full">Get Snapfold</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">Android 11+ &bull; Version 1.0.10</span>
+          </div>
+          <h1 data-i18n-html="hero_title">Capture screenshots straight into <span class="accent-text">smart folders.</span></h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Stop digging through a messy gallery of study notes, receipts, and ideas. Snapfold gives you a lightweight floating shutter that saves every shot into the exact folder you choose &mdash; 100% locally on your phone.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+              </svg>
+              <span data-i18n="hero_dl">Download for Android</span>
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg" data-i18n="hero_explore">Explore Features</a>
+          </div>
+
+          <div class="hero-pills">
+            <span class="pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.7-3 8.6-7 10-4-1.4-7-5.3-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              <span data-i18n="pill_local">100% local storage</span>
+            </span>
+            <span class="pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+              JPEG / PNG / WEBP
+            </span>
+            <span class="pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+              <span data-i18n="pill_export">PDF &amp; ZIP export</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Screen Phone Mockup -->
+        <div class="hero-visual reveal">
+          <div class="screen-tabs" role="tablist" aria-label="App screen preview">
+            <button type="button" class="screen-tab is-active" role="tab" aria-selected="true" data-screen="home" data-i18n="tab_home">Home</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="grid" data-i18n="tab_grid">Grid</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="slider" data-i18n="tab_slider">Slides</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="settings" data-i18n="tab_settings">Settings</button>
+          </div>
+
+          <div class="phone-frame" aria-label="Interactive Snapfold app preview">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <!-- SCREEN 1: HOME -->
+              <div class="mock-screen is-active" data-screen-panel="home">
+                <div class="app-topbar">
+                  <div class="app-brand">
+                    <img src="assets/logo.svg" alt="" width="26" height="26" />
+                    <span>Snapfold</span>
+                  </div>
+                  <div class="app-top-icons">
+                    <span class="mini-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"></circle><path d="M16 16l4 4"></path></svg>
+                    </span>
+                    <span class="mini-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="app-start-btn">
+                  <span class="app-start-dot" aria-hidden="true"></span>
+                  <span>START CAPTURE</span>
+                  <span aria-hidden="true">&#10095;</span>
+                </div>
+
+                <div class="app-saving-card">
+                  <div>
+                    <div class="mini-label">SAVING TO</div>
+                    <div class="mini-active-name" id="activeFolderLabel">Important Screenshots</div>
+                  </div>
+                  <div class="mini-new-btn">+ NEW</div>
+                </div>
+
+                <div class="mock-folders" role="radiogroup" aria-label="Select sample folder">
+                  <button type="button" class="mock-folder is-active" data-folder="Important Screenshots">
+                    <span class="folder-dot red"></span>
+                    <span class="folder-meta">
+                      <strong>Important Screenshots</strong>
+                      <small>Sample &bull; Study Notes</small>
+                    </span>
+                    <span class="check">&#10003;</span>
+                  </button>
+                  <button type="button" class="mock-folder" data-folder="Work">
+                    <span class="folder-dot green"></span>
+                    <span class="folder-meta">
+                      <strong>Work</strong>
+                      <small>Sample &bull; Invoices &amp; Docs</small>
+                    </span>
+                    <span class="check">&#10003;</span>
+                  </button>
+                  <button type="button" class="mock-folder" data-folder="Ideas">
+                    <span class="folder-dot orange"></span>
+                    <span class="folder-meta">
+                      <strong>Ideas</strong>
+                      <small>Sample &bull; Designs &amp; Quotes</small>
+                    </span>
+                    <span class="check">&#10003;</span>
+                  </button>
+                  <button type="button" class="mock-folder" data-folder="Personal">
+                    <span class="folder-dot purple"></span>
+                    <span class="folder-meta">
+                      <strong>Personal</strong>
+                      <small>Sample &bull; Receipts &amp; More</small>
+                    </span>
+                    <span class="check">&#10003;</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SCREEN 2: GRID -->
+              <div class="mock-screen" data-screen-panel="grid">
+                <div class="mock-subhead">
+                  <span class="mini-circle">&lsaquo;</span>
+                  <div>
+                    <strong id="gridFolderTitle">Important Screenshots</strong>
+                    <small>3-column fast grid &bull; Bookmark badges</small>
+                  </div>
+                </div>
+                <div class="mock-grid">
+                  <div class="mock-tile t1"><span class="bm-star">&#9733;</span></div>
+                  <div class="mock-tile t2"></div>
+                  <div class="mock-tile t3"><span class="bm-star">&#9733;</span></div>
+                  <div class="mock-tile t4"></div>
+                  <div class="mock-tile t5"></div>
+                  <div class="mock-tile t6"></div>
+                  <div class="mock-tile t7"><span class="bm-star">&#9733;</span></div>
+                  <div class="mock-tile t8"></div>
+                  <div class="mock-tile t9"></div>
+                </div>
+                <div class="mock-bottom-bar">
+                  <span class="is-on">Grid</span>
+                  <span>Slides</span>
+                </div>
+              </div>
+
+              <!-- SCREEN 3: SLIDER -->
+              <div class="mock-screen is-dark-stage" data-screen-panel="slider">
+                <div class="mock-slide-top">
+                  <span>&larr;</span>
+                  <strong>12 / 48</strong>
+                  <button type="button" id="mockBookmarkBtn" class="mock-bm-btn" aria-label="Toggle bookmark demo">&#9733;</button>
+                </div>
+                <div class="mock-slide-canvas">
+                  <div class="mock-note-card">
+                    <span class="mock-note-pill">Pinch &bull; Zoom &bull; Rotate</span>
+                    <div class="mock-line w-80"></div>
+                    <div class="mock-line w-60"></div>
+                    <div class="mock-line w-90"></div>
+                    <div class="mock-line w-45"></div>
+                    <div class="mock-note-box"></div>
+                  </div>
+                </div>
+                <div class="mock-bottom-bar is-full">
+                  <span>Grid</span>
+                  <span class="is-on">Slides</span>
+                  <span>Share</span>
+                  <span>Rotate</span>
+                  <span>Delete</span>
+                </div>
+              </div>
+
+              <!-- SCREEN 4: SETTINGS -->
+              <div class="mock-screen" data-screen-panel="settings">
+                <div class="mock-subhead">
+                  <span class="mini-circle">&lsaquo;</span>
+                  <div>
+                    <strong>Settings</strong>
+                    <small>Live opacity &amp; export controls</small>
+                  </div>
+                </div>
+                <div class="mock-setting-group">
+                  <span class="ms-label">SCREENSHOT FORMAT</span>
+                  <div class="ms-seg" data-seg>
+                    <button type="button" class="is-active">JPEG</button>
+                    <button type="button">PNG</button>
+                    <button type="button">WEBP</button>
+                  </div>
+                </div>
+                <div class="mock-setting-group">
+                  <span class="ms-label">SHARE FORMAT</span>
+                  <div class="ms-seg" data-seg>
+                    <button type="button">ZIP</button>
+                    <button type="button" class="is-active">PDF</button>
+                  </div>
+                </div>
+                <div class="mock-setting-group">
+                  <div class="ms-row">
+                    <span class="ms-label">WIDGET OPACITY</span>
+                    <strong id="opacityValue">100%</strong>
+                  </div>
+                  <input id="mockOpacitySlider" class="mock-range" type="range" min="20" max="100" value="100" aria-label="Preview floating bubble opacity" />
+                </div>
+                <div class="mock-setting-group">
+                  <div class="ms-row">
+                    <span>Haptic Vibration</span>
+                    <span class="mini-switch"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Floating Bubble (reacts to Settings Opacity Slider!) -->
+              <div class="floating-bubble-demo" id="floatingBubbleDemo" title="Floating capture bar">
+                <span class="fb-btn shutter" aria-hidden="true"></span>
+                <span class="fb-btn folder" aria-hidden="true"></span>
+                <span class="fb-btn stop" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <p class="mockup-hint" data-i18n="mockup_hint">Switch tabs above to preview Home, Grid, Slides &amp; Settings live.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights">
+      <div class="container highlights-grid">
+        <div class="stat-item">
+          <strong>1-Tap</strong>
+          <span data-i18n="stat_1">Floating shutter capture</span>
+        </div>
+        <div class="stat-item">
+          <strong>Up to 500</strong>
+          <span data-i18n="stat_2">Pages in a single streaming PDF</span>
+        </div>
+        <div class="stat-item">
+          <strong>3 Formats</strong>
+          <span data-i18n="stat_3">JPEG, PNG, and WEBP support</span>
+        </div>
+        <div class="stat-item">
+          <strong>Local Only</strong>
+          <span data-i18n="stat_4">Saved in <code>Pictures/Snapfold/</code></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="tag_features">FEATURES</span>
+          <h2 data-i18n="feat_title">Everything you need to keep screenshots clean &amp; study-ready</h2>
+          <p data-i18n="feat_sub">Designed for students, researchers, designers, and everyday organizers who take dozens of screenshots a day.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><circle cx="14" cy="12" r="2.5"></circle><path d="M8 9h3"></path></svg>
+            </div>
+            <h3 data-i18n="f1_t">Draggable Floating Shutter</h3>
+            <p data-i18n="f1_d">Snap over any app without leaving it. Switch folders or create a brand-new folder inline right from the floating bar, and tune opacity from 20% to 100%.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2z"></path></svg>
+            </div>
+            <h3 data-i18n="f2_t">Smart Folder Organization</h3>
+            <p data-i18n="f2_d">Create, rename, search, and delete folders effortlessly. Import existing gallery images straight into any Snapfold folder with safe storage checks.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            </div>
+            <h3 data-i18n="f3_t">Fast Grid &amp; Zoom Slider</h3>
+            <p data-i18n="f3_d">Browse large folders smoothly in a 3-column grid or full-screen swipe viewer with pinch-to-zoom, double-tap zoom, 90&deg; rotation, and swipe-down to return.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h3 data-i18n="f4_t">Bookmarks &amp; Resume Session</h3>
+            <p data-i18n="f4_d">Bookmark key screenshots, rename them for quick revision, swipe left to remove, or jump straight back to your last-viewed slide with Resume.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6M9 11h2"></path></svg>
+            </div>
+            <h3 data-i18n="f5_t">PDF &amp; ZIP Folder Export</h3>
+            <p data-i18n="f5_d">Share an entire folder as a memory-safe streaming PDF (up to 500 pages) or a ZIP archive &mdash; with progress tracking, cancellation, and disk-space protection.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg>
+            </div>
+            <h3 data-i18n="f6_t">Light, Dark &amp; System Themes</h3>
+            <p data-i18n="f6_d">Clean Material interface with haptic shutter feedback, optional mini capture preview (with instant Share &amp; Open), and full Light/Dark theme support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="tag_compare">WHY SNAPFOLD</span>
+          <h2 data-i18n="cmp_title">Snapfold vs Normal Phone Screenshots</h2>
+          <p data-i18n="cmp_sub">See how much time you save when screenshots organize themselves from the moment you capture them.</p>
+        </div>
+
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp_h_feat">Workflow</th>
+                <th data-i18n="cmp_h_norm">Default Gallery</th>
+                <th class="col-snap">Snapfold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_r1">Choose folder before snapping</td>
+                <td><span class="x-mark">&times;</span> <span data-i18n="cmp_r1_n">All mixed together</span></td>
+                <td class="col-snap"><span class="ok-mark">&#10003;</span> <span data-i18n="cmp_r1_s">1-tap floating folder picker</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r2">Create new folder mid-study</td>
+                <td><span class="x-mark">&times;</span> <span data-i18n="cmp_r2_n">Leave app &amp; move later</span></td>
+                <td class="col-snap"><span class="ok-mark">&#10003;</span> <span data-i18n="cmp_r2_s">Inline folder creator overlay</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r3">Bookmark &amp; rename key slides</td>
+                <td><span class="x-mark">&times;</span> <span data-i18n="cmp_r3_n">No named bookmarks</span></td>
+                <td class="col-snap"><span class="ok-mark">&#10003;</span> <span data-i18n="cmp_r3_s">Named bookmarks + Resume</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r4">Export entire folder to PDF / ZIP</td>
+                <td><span class="x-mark">&times;</span> <span data-i18n="cmp_r4_n">Needs extra converter apps</span></td>
+                <td class="col-snap"><span class="ok-mark">&#10003;</span> <span data-i18n="cmp_r4_s">Built-in streaming PDF &amp; ZIP</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r5">Choose JPEG / PNG / WEBP</td>
+                <td><span class="x-mark">&times;</span> <span data-i18n="cmp_r5_n">Fixed system format</span></td>
+                <td class="col-snap"><span class="ok-mark">&#10003;</span> <span data-i18n="cmp_r5_s">Switch anytime in Settings</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="tag_how">HOW IT WORKS</span>
+          <h2 data-i18n="how_title">Up and running in 3 simple steps</h2>
+          <p data-i18n="how_sub">No sign-up, no cloud accounts, and no complicated setup.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="s1_t">Grant Overlay Permission</h3>
+            <p data-i18n="s1_d">Allow &ldquo;Display over other apps&rdquo; once so Snapfold can show its lightweight floating capture button while you study or browse.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="s2_t">Pick a Target Folder</h3>
+            <p data-i18n="s2_d">Choose an existing folder like Important Screenshots or Work, or create a custom folder before tapping START CAPTURE.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="s3_t">Snap, Review &amp; Export</h3>
+            <p data-i18n="s3_d">Tap the floating shutter anytime. Every screenshot lands neatly in its folder &mdash; ready to bookmark, review in Grid/Slides, or share as PDF/ZIP.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering & Specs Split Section -->
+    <section class="section section-alt">
+      <div class="container split-grid">
+        <div class="split-copy reveal">
+          <span class="section-tag" data-i18n="tag_eng">BUILT FOR REAL PHONES</span>
+          <h2 data-i18n="eng_title">Engineered to stay fast even with huge folders</h2>
+          <p data-i18n="eng_sub">Many screenshot apps lag or crash when a folder grows past a few hundred images. Snapfold is engineered with strict memory and storage safeguards under the hood:</p>
+          <ul class="check-list">
+            <li data-i18n-html="eng_l1"><strong>Constant-memory streaming PDF writer</strong> &mdash; exports page-by-page with automatic OOM fallback and low-disk-space protection.</li>
+            <li data-i18n-html="eng_l2"><strong>Tiered rapid-capture pipeline</strong> &mdash; handles fast screenshot bursts smoothly without locking the floating button.</li>
+            <li data-i18n-html="eng_l3"><strong>Windowed MediaStore pagination</strong> &mdash; opens deep bookmarks directly and keeps 3-column grids smooth during fast scrolling.</li>
+            <li data-i18n-html="eng_l4"><strong>Foldable &amp; rotation aware</strong> &mdash; automatically updates capture dimensions and keeps the floating button inside screen bounds.</li>
+          </ul>
+        </div>
+        <div class="split-panel reveal">
+          <div class="spec-card">
+            <h3 data-i18n="spec_title">App Specifications</h3>
+            <dl class="spec-list">
+              <div><dt>App Name</dt><dd>Snapfold</dd></div>
+              <div><dt>Package ID</dt><dd><code>com.pravinjjn.snapfold</code></dd></div>
+              <div><dt>Version</dt><dd>1.0.10</dd></div>
+              <div><dt>Minimum Android</dt><dd>Android 11 (API 30)</dd></div>
+              <div><dt>Target Android</dt><dd>Android 16 (API 36)</dd></div>
+              <div><dt>Save Location</dt><dd><code>Pictures/Snapfold/</code></dd></div>
+              <div><dt>Image Formats</dt><dd>JPEG, PNG, WEBP</dd></div>
+              <div><dt>Export Formats</dt><dd>PDF (up to 500 pages) &amp; ZIP</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Permissions -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="tag_privacy">PRIVACY &amp; PERMISSIONS</span>
+          <h2 data-i18n="priv_title">Transparent about every permission we ask for</h2>
+          <p data-i18n="priv_sub">Your screenshots stay on your device. We never record screen video and never upload your captures to any server.</p>
+        </div>
+
+        <div class="perm-grid">
+          <div class="perm-card reveal">
+            <div class="perm-head">
+              <h3>Display Over Other Apps</h3>
+              <span class="badge required">Required</span>
+            </div>
+            <p>Used solely to draw the floating shutter button and quick folder switcher while you use other apps.</p>
+          </div>
+          <div class="perm-card reveal">
+            <div class="perm-head">
+              <h3>Screen Capture (MediaProjection)</h3>
+              <span class="badge required">Required to capture</span>
+            </div>
+            <p>Requested each session by Android so Snapfold can capture still screenshots when you tap the shutter. No video is recorded.</p>
+          </div>
+          <div class="perm-card reveal">
+            <div class="perm-head">
+              <h3>Notifications</h3>
+              <span class="badge optional">Optional</span>
+            </div>
+            <p>On Android 13+, shows a quiet status notification while the capture service is active so you can quickly reopen Snapfold.</p>
+          </div>
+          <div class="perm-card reveal">
+            <div class="perm-head">
+              <h3>Internet &amp; Advertising</h3>
+              <span class="badge optional">Ad-supported</span>
+            </div>
+            <p>Snapfold uses Google AdMob (with EEA/UK consent options via UMP) to keep the app free. AdMob may collect device identifiers and usage data.</p>
+          </div>
+        </div>
+
+        <div class="privacy-cta reveal">
+          <a href="privacy.html" class="btn btn-secondary">Read Privacy Summary</a>
+          <a href="https://play.google.com/store/apps/datasafety?id=com.pravinjjn.snapfold" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Play Data Safety &nearr;</a>
+          <a href="https://pravindoradas.github.io/Snapfold-Privacy-Policy/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Full Privacy Policy &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="download-box reveal">
+          <div class="download-content">
+            <img src="assets/logo.svg" alt="Snapfold icon" class="download-logo" width="60" height="60" />
+            <h2 data-i18n="dl_title">Ready to organize your screenshots?</h2>
+            <p data-i18n="dl_sub">Install Snapfold on Android 11 or newer and turn every screenshot burst into a clean, searchable folder.</p>
+            <div class="download-actions">
+              <a href="https://play.google.com/store/apps/details?id=com.pravinjjn.snapfold" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-lg" data-i18n="dl_btn">
+                Get it on Google Play
+              </a>
+              <a href="https://play.google.com/store/apps/datasafety?id=com.pravinjjn.snapfold" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg" data-i18n="dl_safety">
+                Data Safety
+              </a>
+            </div>
+            <p class="download-note" data-i18n="dl_note">Free to use &bull; Ad-supported &bull; No account required</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="section-tag">FAQ</span>
+          <h2 data-i18n="faq_title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary data-i18n="q1">Where are my Snapfold screenshots saved?</summary>
+            <p data-i18n-html="a1">All screenshots are saved locally inside your phone&rsquo;s standard storage under <code>Pictures/Snapfold/&lt;Folder Name&gt;/</code>, so they remain accessible even outside the app.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q2">Does Snapfold record my screen as video?</summary>
+            <p data-i18n="a2">No. Although Android&rsquo;s system dialog uses the standard MediaProjection consent prompt, Snapfold only grabs a single still image frame when you tap the shutter button.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q3">Can I change the screenshot image format?</summary>
+            <p data-i18n-html="a3">Yes! Open <strong>Settings &rarr; Screenshot Format</strong> to choose between <strong>JPEG</strong> (high quality &amp; small), <strong>PNG</strong> (lossless), and <strong>WEBP</strong> (modern &amp; efficient).</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q4">How do I export a whole folder as PDF or ZIP?</summary>
+            <p data-i18n-html="a4">First pick your preferred format in <strong>Settings &rarr; Share Format</strong> (PDF or ZIP). Then tap the <strong>&vellip;</strong> menu on any folder card and select <em>Share as PDF / ZIP</em>.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q5">Can I rename or delete folders safely?</summary>
+            <p data-i18n="a5">Yes. Snapfold moves or removes only the exact files inside that folder using Android&rsquo;s scoped MediaStore permissions, so unrelated photos in your gallery are never touched.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-wrap reveal">
+        <span class="section-tag" data-i18n="tag_contact">CONTACT &amp; SUPPORT</span>
+        <h2 data-i18n="cnt_title">Have feedback, bugs, or feature ideas?</h2>
+        <p data-i18n="cnt_sub">Reach out directly to the developer. Bug reports with your Android version and phone model help us improve Snapfold even faster.</p>
+        <div class="contact-actions">
+          <a href="mailto:jjnpravin@gmail.com?subject=Feedback%2FSupport%20for%20Snapfold%20App" class="btn btn-primary btn-lg" data-i18n="cnt_email">
+            Email Developer
+          </a>
+          <button type="button" id="copyEmailBtn" class="btn btn-secondary btn-lg" data-email="jjnpravin@gmail.com">
+            Copy jjnpravin@gmail.com
+          </button>
+        </div>
+        <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="28" height="28" />
+        <span>Snapfold</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Permissions</a>
+        <a href="privacy.html">Privacy Summary</a>
+        <a href="https://pravindoradas.github.io/Snapfold-Privacy-Policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="mailto:jjnpravin@gmail.com">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Snapfold &bull; Built for Android</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" hidden>&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
