@@ -37,6 +37,7 @@
   // English / Hinglish live switcher
   const hiMap = {
     nav_features: "Features",
+    nav_shots: "Screenshots",
     nav_compare: "Compare",
     nav_how: "Kaise Kaam Kare",
     nav_privacy: "Privacy",
@@ -74,6 +75,12 @@
     f6_t: "Light, Dark & System Themes",
     f6_d: "Clean Material UI, haptic vibration, optional mini capture preview (instant Share & Open ke saath), aur full Light/Dark theme support.",
     tag_compare: "KYU SNAPFOLD?",
+    tag_shots: "SCREENSHOTS",
+    shots_title: "Snapfold ko real mein dekho",
+    shots_sub: "Bada dekhne ke liye kisi bhi screenshot par tap karo.",
+    shot_1: "Smart Floating Button",
+    shot_2: "Folder Management",
+    shot_3: "Settings & Formats",
     cmp_title: "Snapfold vs Normal Phone Screenshots",
     cmp_sub: "Dekho kitna time bachta hai jab screenshots capture hote hi apne aap organized ho jaate hain.",
     cmp_h_feat: "Kaam",
@@ -272,6 +279,42 @@
       }, 2800);
     });
   }
+
+  // Lightbox modal for real app screenshots
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.setAttribute("hidden", "");
+    if (lightboxImg) lightboxImg.setAttribute("src", "");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      const src = btn.getAttribute("data-lightbox") || "";
+      const caption = btn.getAttribute("data-caption") || "";
+      lightboxImg.setAttribute("src", src);
+      lightboxImg.setAttribute("alt", caption);
+      lightboxCaption.textContent = caption;
+      lightbox.removeAttribute("hidden");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox && !lightbox.hasAttribute("hidden")) closeLightbox();
+  });
 
   // Back to top button
   if (backToTop) {
